@@ -1,0 +1,70 @@
+:root {
+  /* ─── Colors ─────────────────────────────────── */
+  --color-primary: #1565C0;
+  --color-primary-light: #1E88E5;
+  --color-primary-dark: #0D47A1;
+  --color-primary-bg: rgba(21, 101, 192, 0.06);
+  --color-secondary: #43A047;
+  --color-secondary-light: #66BB6A;
+  --color-accent: #FF8F00;
+  --color-accent-light: #FFB300;
+  --color-bg: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A2E;
+  --color-text-light: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-danger: #E53935;
+  --color-danger-light: #FFEBEE;
+  --color-border: #E2E8F0;
+  --color-success: #43A047;
+  --color-success-light: #E8F5E9;
+
+  /* ─── Typography ─────────────────────────────── */
+  --font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3rem;
+
+  /* ─── Spacing ────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ─── Borders & Radius ───────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 50%;
+
+  /* ─── Shadows ────────────────────────────────── */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(21, 101, 192, 0.15);
+
+  /* ─── Transitions ────────────────────────────── */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* ─── Layout ─────────────────────────────────── */
+  --max-width: 1200px;
+  --nav-height: 72px;
+}

@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model Staff {
+  id             Int      @id @default(autoincrement())
+  name           String
+  specialization String
+  image          String?
+  role           String   @default("طبيب")
+  education      String   @default("")
+  workplace      String   @default("")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("staff")
+}
+
+model News {
+  id        Int       @id @default(autoincrement())
+  title     String
+  content   String
+  image     String?
+  expiresAt DateTime? @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("news")
+}
+
+model Partner {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  discount    String
+  contact     String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("partners")
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("messages")
+}
+
+model Settings {
+  id                 Int     @id @default(1)
+  heroBadgeText      String  @default("نقدم رعاية صحية مجانية منذ عام 2019") @map("hero_badge_text")
+  heroTitleWhite     String  @default("جمعية العطاء") @map("hero_title_white")
+  heroTitleGreen     String  @default("الخيرية الطبية") @map("hero_title_green")
+  heroText           String  @default("نقدم رعاية صحية مجانية للمحتاجين بأيدي طبية متخصصة لأن الصحة حق للجميع") @map("hero_text")
+  heroStatsJson      String  @default("[{\"value\":\"100%\",\"label\":\"رعاية مجانية\"},{\"value\":\"5+\",\"label\":\"سنوات خدمة\"},{\"value\":\"6\",\"label\":\"متخصص طبي\"},{\"value\":\"2000+\",\"label\":\"مريض تم علاجه\"}]") @map("hero_stats_json")
+  aboutText          String  @default("") @map("about_text")
+  logoImage          String? @map("logo_image")
+  aboutImage         String? @map("about_image")
+  donationBankInfo   String  @default("") @map("donation_bank_info")
+  donationQrCode     String? @map("donation_qr_code")
+
+  contactEmail       String  @default("alataa.charity.medical@gmail.com") @map("contact_email")
+  contactAddress     String  @default("فلسطين / بيت لحم / بيت فجار") @map("contact_address")
+  contactPhonesJson  String  @default("[\"00970594222077\"]") @map("contact_phones_json")
+  contactSocialsJson String  @default("[{\"platform\":\"facebook\",\"url\":\"https://www.facebook.com/profile.php?id=61583270366906\",\"label\":\"زيارة صفحتنا على فيسبوك\"}]") @map("contact_socials_json")
+
+  @@map("settings")
+}
+
+model Schedule {
+  id        Int      @id @default(autoincrement())
+  day       String
+  time      String
+  isClosed  Boolean  @default(false) @map("is_closed")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("schedule")
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  icon        String   @default("FaStethoscope")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("services")
+}
