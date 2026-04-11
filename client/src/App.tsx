@@ -21,7 +21,7 @@ const AdminLoading = () => (
     alignItems: 'center',
     justifyContent: 'center',
     height: '100vh',
-    fontFamily: 'var(--font-family)',
+    fontFamily: 'Inter, sans-serif',
     color: 'var(--color-text-light)',
     fontSize: '1.125rem',
   }}>

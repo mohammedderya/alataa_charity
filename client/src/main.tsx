@@ -18,7 +18,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             toastOptions={{
               duration: 3000,
               style: {
-                fontFamily: 'Cairo, sans-serif',
+                fontFamily: 'Inter, sans-serif',
                 direction: 'rtl',
                 borderRadius: '12px',
                 padding: '12px 20px',
