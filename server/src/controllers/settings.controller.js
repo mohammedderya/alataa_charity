@@ -27,7 +27,11 @@ async function getSettings(req, res, next) {
           contactEmail: 'alataa.charity.medical@gmail.com',
           contactAddress: 'فلسطين / بيت لحم / بيت فجار',
           contactPhonesJson: '["00970594222077"]',
-          contactSocialsJson: '[{"platform":"facebook","url":"https://www.facebook.com/profile.php?id=61583270366906","label":"زيارة صفحتنا على فيسبوك"}]'
+          contactSocialsJson: '[{"platform":"facebook","url":"https://www.facebook.com/profile.php?id=61583270366906","label":"زيارة صفحتنا على فيسبوك"}]',
+          welcomeMessage: 'رسالتنا هي تقديم الرعاية الصحية لكل محتاج بكل حب وإخلاص.',
+          showHeroBadge: true
+
+
         },
       });
     }
@@ -48,7 +52,10 @@ async function updateSettings(req, res, next) {
     const { 
       heroBadgeText, heroTitleWhite, heroTitleGreen, heroText, 
       heroStatsJson, aboutText, donationBankInfo,
-      contactEmail, contactAddress, contactPhonesJson, contactSocialsJson
+      contactEmail, contactAddress, contactPhonesJson, contactSocialsJson,
+      welcomeMessage, showHeroBadge
+
+
     } = req.body;
     
     const updateData = {};
@@ -65,6 +72,10 @@ async function updateSettings(req, res, next) {
     if (contactAddress !== undefined) updateData.contactAddress = contactAddress;
     if (contactPhonesJson !== undefined) updateData.contactPhonesJson = contactPhonesJson;
     if (contactSocialsJson !== undefined) updateData.contactSocialsJson = contactSocialsJson;
+    if (welcomeMessage !== undefined) updateData.welcomeMessage = welcomeMessage;
+    if (showHeroBadge !== undefined) updateData.showHeroBadge = showHeroBadge === 'true' || showHeroBadge === true;
+
+
 
     // Handle logo image upload
     if (req.files && req.files.logoImage && req.files.logoImage[0]) {

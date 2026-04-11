@@ -26,7 +26,8 @@ export default function HeroSection({ settings, onOpenDonation }: HeroProps) {
         className="relative z-10 container mx-auto px-4 text-center flex flex-col items-center justify-center h-full"
       >
         {/* Badge */}
-        {settings?.heroBadgeText && (
+        {settings?.showHeroBadge !== false && settings?.heroBadgeText && (
+
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}

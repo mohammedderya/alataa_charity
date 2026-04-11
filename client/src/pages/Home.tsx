@@ -13,10 +13,14 @@ import NewsSection from '../components/NewsSection';
 import ContactForm from '../components/ContactForm';
 import Footer from '../components/Footer';
 import DonationModal from '../components/DonationModal';
+import WelcomeMessageModal from '../components/WelcomeMessageModal';
+
 
 export default function Home() {
   const [settings, setSettings] = useState<any>({});
   const [isDonationOpen, setIsDonationOpen] = useState(false);
+  const [isMessageOpen, setIsMessageOpen] = useState(false);
+
 
   useEffect(() => {
     settingsAPI.get()
@@ -38,7 +42,12 @@ export default function Home() {
       <main>
         <HeroSection settings={settings} onOpenDonation={() => setIsDonationOpen(true)} />
         <StatsSection settings={settings} />
-        <AboutSection aboutText={settings.aboutText} aboutImage={settings.aboutImage} />
+        <AboutSection 
+          aboutText={settings.aboutText} 
+          aboutImage={settings.aboutImage} 
+          onOpenMessage={() => setIsMessageOpen(true)}
+        />
+
         <ServicesGrid />
         <CardSection />
         <TeamSection />
@@ -54,6 +63,12 @@ export default function Home() {
         bankInfo={settings.donationBankInfo} 
         qrCodeUrl={settings.donationQrCode} 
       />
+      <WelcomeMessageModal 
+        isOpen={isMessageOpen} 
+        onClose={() => setIsMessageOpen(false)} 
+        message={settings.welcomeMessage} 
+      />
     </>
+
   );
 }

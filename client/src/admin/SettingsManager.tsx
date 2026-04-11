@@ -14,7 +14,11 @@ export default function SettingsManager() {
     donationBankInfo: '',
     contactEmail: '',
     contactAddress: '',
+    welcomeMessage: '',
+    showHeroBadge: true,
   });
+
+
   
   const [stats, setStats] = useState<any[]>([
     { value: '+3', label: 'سنوات خدمة', icon: 'FaCalendarAlt' },
@@ -57,7 +61,11 @@ export default function SettingsManager() {
           donationBankInfo: data.donationBankInfo || '',
           contactEmail: data.contactEmail || '',
           contactAddress: data.contactAddress || '',
+          welcomeMessage: data.welcomeMessage || '',
+          showHeroBadge: data.showHeroBadge !== false,
         });
+
+
         
         if (data.heroStatsJson) {
            try { setStats(JSON.parse(data.heroStatsJson)); } catch(e) { }
@@ -120,6 +128,10 @@ export default function SettingsManager() {
       formData.append('donationBankInfo', form.donationBankInfo);
       formData.append('contactEmail', form.contactEmail);
       formData.append('contactAddress', form.contactAddress);
+      formData.append('welcomeMessage', form.welcomeMessage);
+      formData.append('showHeroBadge', String(form.showHeroBadge));
+
+
       
       formData.append('heroStatsJson', JSON.stringify(stats));
       formData.append('contactPhonesJson', JSON.stringify(phones));
@@ -171,6 +183,20 @@ export default function SettingsManager() {
                 placeholder="مثال: نقدم رعاية صحية مجانية منذ عام 2019"
               />
             </div>
+
+            <div className="flex items-center gap-3 bg-cyan-50/50 p-4 rounded-xl border border-cyan-100">
+              <input
+                type="checkbox"
+                id="showHeroBadge"
+                className="w-5 h-5 accent-cyan-600 cursor-pointer"
+                checked={form.showHeroBadge}
+                onChange={(e) => setForm({ ...form, showHeroBadge: e.target.checked })}
+              />
+              <label htmlFor="showHeroBadge" className="text-cyan-800 font-medium cursor-pointer select-none">
+                عرض هذا التوضيح (Badge) في الواجهة الرئيسية
+              </label>
+            </div>
+
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
@@ -441,6 +467,17 @@ export default function SettingsManager() {
                 placeholder="تأسست جمعية العطاء لـ..."
               />
             </div>
+
+            <div>
+              <label className="block text-slate-700 font-medium mb-2 text-sm">رسالة الجمعية (Popup Message)</label>
+              <textarea
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all font-inter bg-slate-50 focus:bg-white resize-y min-h-[100px]"
+                value={form.welcomeMessage}
+                onChange={(e) => setForm({ ...form, welcomeMessage: e.target.value })}
+                placeholder="أدخل الرسالة التي ستظهر عند الضغط على 'تعرف على رسالتنا'..."
+              />
+            </div>
+
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-slate-100">
               <div>

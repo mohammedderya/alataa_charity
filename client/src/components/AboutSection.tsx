@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-export default function AboutSection({ aboutText, aboutImage }: { aboutText?: string, aboutImage?: string }) {
+export default function AboutSection({ aboutText, aboutImage, onOpenMessage }: { aboutText?: string, aboutImage?: string, onOpenMessage?: () => void }) {
   const defaultImg = "https://d2xsxph8kpxj0f.cloudfront.net/310519663193517129/9MdG9AMiSCjx9YAqSEodgD/community-health-support_4734fd40.png";
   
   return (
@@ -24,10 +24,14 @@ export default function AboutSection({ aboutText, aboutImage }: { aboutText?: st
               {aboutText || 'جمعية العطاء الخيرية الطبية هي مؤسسة غير ربحية تهدف إلى تقديم الرعاية الصحية الشاملة والمجانية لمن لا يستطيعون تحمل تكاليف العلاج. نؤمن بأن الصحة أساس الحياة والكرامة. نعمل على بناء مجتمع صحي وسليم من خلال العيادات التخصصية وحملات التوعية.'}
             </p>
             
-            <button className="bg-gradient-to-r from-cyan-600 to-emerald-500 text-white px-8 py-3 rounded-full font-bold shadow-md hover:shadow-lg transition-transform transform hover:-translate-y-1">
+            <button 
+              onClick={onOpenMessage}
+              className="bg-gradient-to-r from-cyan-600 to-emerald-500 text-white px-8 py-3 rounded-full font-bold shadow-md hover:shadow-lg transition-transform transform hover:-translate-y-1"
+            >
               تعرف على رسالتنا
             </button>
           </motion.div>
+
 
           {/* Image - Left visually in RTL (Second in DOM) */}
           <motion.div 

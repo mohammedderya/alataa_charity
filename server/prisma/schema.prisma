@@ -79,6 +79,8 @@ model Settings {
   contactAddress     String  @default("فلسطين / بيت لحم / بيت فجار") @map("contact_address")
   contactPhonesJson  String  @default("[\"00970594222077\"]") @map("contact_phones_json")
   contactSocialsJson String  @default("[{\"platform\":\"facebook\",\"url\":\"https://www.facebook.com/profile.php?id=61583270366906\",\"label\":\"زيارة صفحتنا على فيسبوك\"}]") @map("contact_socials_json")
+  welcomeMessage     String  @default("رسالتنا هي تقديم الرعاية الصحية لكل محتاج بكل حب وإخلاص.") @map("welcome_message")
+  showHeroBadge      Boolean @default(true) @map("show_hero_badge")
 
   @@map("settings")
 }
